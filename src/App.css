@@ -1,0 +1,341 @@
+.app {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.4s ease;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.app-header {
+  width: 100%;
+  padding: 12px 24px;
+  text-align: center;
+  transition: background 0.4s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  color: #fff;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
+}
+
+/* ── Main ────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* ── Left panel ──────────────────────────────────── */
+.left-panel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 160px;
+}
+
+/* ── Difficulty toggle ───────────────────────────── */
+.difficulty-toggle {
+  display: flex;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  background: #fff;
+}
+
+.diff-btn {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diff-btn.active {
+  background: var(--active-color);
+  color: #fff;
+  border-radius: 50px;
+}
+
+.diff-btn:not(.active):hover {
+  color: #555;
+}
+
+/* ── Theme selector ──────────────────────────────── */
+.theme-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.theme-label {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #555;
+  text-align: center;
+}
+
+.theme-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.theme-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #555;
+  transition: all 0.2s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.theme-btn.active {
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+.theme-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.theme-name {
+  font-size: 0.88rem;
+}
+
+/* ── Game column (right side) ────────────────────── */
+.game-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── Game area ───────────────────────────────────── */
+.game-area {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 36px;
+}
+
+/* ── Mobile: stack vertically ────────────────────── */
+@media (max-width: 560px) {
+  .app-main {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px 40px;
+    gap: 20px;
+  }
+
+  .theme-selector {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .theme-buttons {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .theme-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+  }
+
+  .theme-btn:hover { transform: translateY(-2px); }
+  .theme-btn.active { transform: translateY(-3px); }
+}
+
+/* ── Sudoku grid ─────────────────────────────────── */
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 4px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.sudoku-cell {
+  width: min(120px, calc((100dvh - 160px) / 4));
+  height: min(120px, calc((100dvh - 160px) / 4));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-color);
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.sudoku-cell.fixed {
+  cursor: default;
+}
+
+.sudoku-cell.editable {
+  transition: background 0.15s;
+}
+
+.sudoku-cell.box-border-right {
+  border-right: 3.5px solid var(--border-color);
+}
+
+.sudoku-cell.box-border-bottom {
+  border-bottom: 3.5px solid var(--border-color);
+}
+
+.cell-symbol {
+  font-size: min(3.2rem, calc((100dvh - 160px) / 4 * 0.6));
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Symbol picker ───────────────────────────────── */
+.symbol-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.symbol-btn {
+  width: min(76px, calc((100dvh - 160px) / 4 * 0.63));
+  height: min(76px, calc((100dvh - 160px) / 4 * 0.63));
+  font-size: min(2.2rem, calc((100dvh - 160px) / 4 * 0.38));
+  border: 3px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.symbol-btn {
+  cursor: grab;
+  touch-action: none;
+}
+
+.symbol-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+
+.symbol-btn.dragging {
+  opacity: 0.35;
+  transform: scale(0.95);
+}
+
+/* ── Drag ghost ───────────────────────────────────── */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 3.8rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+  user-select: none;
+}
+
+/* ── New game button ─────────────────────────────── */
+.new-game-btn {
+  padding: 13px 36px;
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.2);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.new-game-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  filter: brightness(1.08);
+}
+
+.new-game-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Win screen ──────────────────────────────────── */
+.win-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.win-message {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 48px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.win-title {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.win-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 28px;
+  font-weight: 700;
+}
+
+/* ── Animations ──────────────────────────────────── */
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
